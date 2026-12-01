@@ -1,0 +1,24 @@
+{
+  "name": "@among-us/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test:lobby": "tsx scripts/check-lobby.ts"
+  },
+  "dependencies": {
+    "@among-us/shared": "*",
+    "@colyseus/schema": "^5.0.51",
+    "colyseus": "^0.18.12",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "^0.18.10",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
