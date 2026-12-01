@@ -1,0 +1,9 @@
+{
+  "name": "among-us-project",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:server": "npm run dev -w @among-us/server",
+    "test:lobby": "npm run test:lobby -w @among-us/server"
+  }
+}
