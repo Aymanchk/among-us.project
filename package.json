@@ -3,7 +3,9 @@
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
+    "dev:client": "npm run dev -w @among-us/client",
     "dev:server": "npm run dev -w @among-us/server",
+    "build:client": "npm run build -w @among-us/client",
     "test:lobby": "npm run test:lobby -w @among-us/server"
   }
 }

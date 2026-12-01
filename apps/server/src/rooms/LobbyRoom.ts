@@ -1,4 +1,4 @@
-import { Room, Client } from "colyseus";
+import { Room, type Client } from "@colyseus/core";
 import {
   MAX_PLAYERS, ROOM_CODE_LENGTH, USERNAME_MAX_LENGTH,
   Messages, ErrorCodes,
