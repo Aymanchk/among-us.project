@@ -64,6 +64,24 @@ newHost.send(Messages.StartGame);
 await wait(200);
 check("хост начал игру, status = playing", rooms[1].state.status === "playing");
 
-for (const r of [...rooms.slice(1), other]) await r.leave();
+// 9. В комнате 4 игрока, двое входят одновременно: войти должен только один
+const race = [await new Client(URL).create(ROOM_NAME, { username: "R1" })];
+for (let i = 2; i < MAX_PLAYERS; i++) {
+  race.push(await new Client(URL).joinById(race[0].roomId, { username: `R${i}` }));
+}
+const results = await Promise.allSettled([
+  new Client(URL).joinById(race[0].roomId, { username: "A" }),
+  new Client(URL).joinById(race[0].roomId, { username: "B" }),
+]);
+await wait(200);
+const winners = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+const loser = results.find((r) => r.status === "rejected");
+check(
+  `двое входят одновременно: вошёл ${winners.length}, в комнате ${race[0].state.players.size}` +
+    (loser ? ` (второй получил ошибку: ${(loser.reason as Error).message})` : ""),
+  winners.length === 1 && race[0].state.players.size === MAX_PLAYERS,
+);
+
+for (const r of [...rooms.slice(1), other, ...race, ...winners]) await r.leave();
 console.log(failed ? `\n${failed} проверок не прошло` : "\nВсе проверки прошли");
 process.exit(failed ? 1 : 0);
