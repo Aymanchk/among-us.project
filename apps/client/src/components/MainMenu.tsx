@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowLeft, ArrowRight, CircleAlert, KeyRound, Plus, Radar, UsersRound } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, CircleAlert, Footprints, KeyRound, Plus, Radar, UsersRound } from "lucide-react";
 import { MAX_PLAYERS, ROOM_CODE_LENGTH, USERNAME_MAX_LENGTH } from "@among-us/shared";
 import { CrewPreview } from "../game/CrewPreview";
 import { Brand } from "./Brand";
@@ -10,12 +10,13 @@ interface MainMenuProps {
   username: string;
   onUsernameChange: (value: string) => void;
   onEnter: (code?: string) => Promise<void>;
+  onWalk: () => void;
   pending: boolean;
   error: string;
   clearError: () => void;
 }
 
-export function MainMenu({ username, onUsernameChange, onEnter, pending, error, clearError }: MainMenuProps) {
+export function MainMenu({ username, onUsernameChange, onEnter, onWalk, pending, error, clearError }: MainMenuProps) {
   const [screen, setScreen] = useState<Screen>("menu");
   const [roomCode, setRoomCode] = useState("");
 
@@ -50,7 +51,7 @@ export function MainMenu({ username, onUsernameChange, onEnter, pending, error, 
             <div className="menu-intro">
               <p className="eyebrow"><Radar size={15} aria-hidden="true" /> Orbital crew terminal</p>
               <h1 id="screen-title" className="menu-title">NARADA</h1>
-              <p className="intro-copy">Start a private lobby or join your crew with a room code.</p>
+              <p className="intro-copy">Explore the ship solo or meet your crew in a private lobby.</p>
             </div>
           ) : (
             <div className="menu-intro">
@@ -118,12 +119,16 @@ export function MainMenu({ username, onUsernameChange, onEnter, pending, error, 
                 <span>{pending ? "Connecting…" : screen === "join" ? "Join Game" : "Create Lobby"}</span>
                 <ArrowRight className="action-end" size={19} aria-hidden="true" />
               </button>
-              {screen === "menu" && (
+              {screen === "menu" && <>
                 <button className="action action-secondary" type="button" onClick={() => open("join")} disabled={pending}>
                   <KeyRound size={18} aria-hidden="true" /><span>Join Lobby</span>
                   <ArrowRight className="action-end" size={19} aria-hidden="true" />
                 </button>
-              )}
+                <button className="action action-secondary" type="button" onClick={onWalk} disabled={pending}>
+                  <Footprints size={18} aria-hidden="true" /><span>Singleplayer / Walk Mode</span>
+                  <ArrowRight className="action-end" size={19} aria-hidden="true" />
+                </button>
+              </>}
             </div>
 
             {error && <p className="connection-error" role="alert"><CircleAlert size={18} aria-hidden="true" />{error}</p>}

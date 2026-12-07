@@ -1,11 +1,10 @@
 import Phaser from "phaser";
-import suitsUrl from "../../../../assets/characters/crew-suits.png";
+import { CREW_TEXTURE, createCrewAnimations, loadCrewSuits } from "./crewAnimations";
 
 const WIDTH = 600;
 const HEIGHT = 650;
 const CENTER_X = 278;
 const FLOOR_Y = 552;
-const TEXTURE = "crew-suits";
 
 class LobbyPreviewScene extends Phaser.Scene {
   private crew?: Phaser.GameObjects.Sprite;
@@ -19,34 +18,23 @@ class LobbyPreviewScene extends Phaser.Scene {
 
   preload() {
     this.load.once(Phaser.Loader.Events.FILE_LOAD_ERROR, this.onFailure);
-    this.load.spritesheet(TEXTURE, suitsUrl, { frameWidth: 64, frameHeight: 64 });
+    loadCrewSuits(this);
   }
 
   create() {
-    if (!this.textures.exists(TEXTURE)) return;
-    this.anims.create({
-      key: "idle",
-      frames: this.anims.generateFrameNumbers(TEXTURE, { start: 0, end: 3 }),
-      frameRate: 4,
-      repeat: -1,
-    });
-    this.anims.create({
-      key: "walk",
-      frames: this.anims.generateFrameNumbers(TEXTURE, { start: 4, end: 11 }),
-      frameRate: 10,
-      repeat: -1,
-    });
+    if (!this.textures.exists(CREW_TEXTURE)) return;
+    createCrewAnimations(this);
     this.anims.create({
       key: "idle-companion",
-      frames: this.anims.generateFrameNumbers(TEXTURE, { start: 12, end: 15 }),
+      frames: this.anims.generateFrameNumbers(CREW_TEXTURE, { start: 12, end: 15 }),
       frameRate: 4,
       repeat: -1,
     });
 
     this.add.ellipse(414, FLOOR_Y - 6, 93, 16, 0x070e10, 0.65);
-    this.add.sprite(414, FLOOR_Y - 2, TEXTURE, 12).setOrigin(0.5, 0.9).setScale(1.85).play("idle-companion");
+    this.add.sprite(414, FLOOR_Y - 2, CREW_TEXTURE, 12).setOrigin(0.5, 0.9).setScale(1.85).play("idle-companion");
     this.shadow = this.add.ellipse(CENTER_X, FLOOR_Y + 3, 132, 22, 0x070e10, 0.74);
-    this.crew = this.add.sprite(CENTER_X, FLOOR_Y, TEXTURE, 0).setOrigin(0.5, 0.9).setScale(2.75);
+    this.crew = this.add.sprite(CENTER_X, FLOOR_Y, CREW_TEXTURE, 0).setOrigin(0.5, 0.9).setScale(2.75);
     this.crew.play(this.walking ? "walk" : "idle");
   }
 

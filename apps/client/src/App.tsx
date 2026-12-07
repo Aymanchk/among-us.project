@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Lobby } from "./components/Lobby";
 import { MainMenu } from "./components/MainMenu";
+import { WalkMode } from "./game/WalkMode";
 import {
   connectToLobby, describeConnectionError, readLobby,
   type LobbyConnection, type LobbySnapshot,
@@ -8,6 +9,7 @@ import {
 
 export function App() {
   const [username, setUsername] = useState("");
+  const [walkingSolo, setWalkingSolo] = useState(false);
   const [room, setRoom] = useState<LobbyConnection | null>(null);
   const [snapshot, setSnapshot] = useState<LobbySnapshot | null>(null);
   const [pending, setPending] = useState(false);
@@ -81,11 +83,16 @@ export function App() {
     return <Lobby snapshot={snapshot} sessionId={room.sessionId} onLeave={leaveLobby} />;
   }
 
+  if (walkingSolo) {
+    return <WalkMode onExit={() => setWalkingSolo(false)} />;
+  }
+
   return (
     <MainMenu
       username={username}
       onUsernameChange={setUsername}
       onEnter={enterLobby}
+      onWalk={() => setWalkingSolo(true)}
       pending={pending}
       error={error}
       clearError={() => setError("")}
