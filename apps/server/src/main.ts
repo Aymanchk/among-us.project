@@ -1,10 +1,14 @@
-import { defineServer, defineRoom, playground } from "colyseus";
+import "@colyseus/tools";
+import { defineServer, defineRoom } from "@colyseus/core";
+import { playground } from "@colyseus/playground";
+import { WebSocketTransport } from "@colyseus/ws-transport";
 import { ROOM_NAME } from "@among-us/shared";
 import { LobbyRoom } from "./rooms/LobbyRoom.ts";
 
 const port = Number(process.env.PORT) || 2567;
 
 const server = defineServer({
+  transport: new WebSocketTransport(),
   rooms: {
     [ROOM_NAME]: defineRoom(LobbyRoom),
   },

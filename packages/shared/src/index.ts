@@ -20,6 +20,13 @@ export const ErrorCodes = {
 
 export type LobbyStatus = "waiting" | "playing";
 
+export interface LobbyPlayer {
+  id: string;
+  username: string;
+  isHost: boolean;
+  isReady: boolean;
+}
+
 export interface JoinOptions {
   username: string;
 }
