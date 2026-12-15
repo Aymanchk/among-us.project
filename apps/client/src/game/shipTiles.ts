@@ -1,31 +1,9 @@
 import type Phaser from "phaser";
+import { TILE_SIZE, Tile } from "@among-us/shared";
 
-export const TILE_SIZE = 32;
+// Карта и её клетки описаны в @among-us/shared, чтобы сервер видел те же стены
+export { TILE_SIZE, Tile };
 export const SHIP_TILESET = "narada-deck-tiles";
-
-export enum Tile {
-  Corridor,
-  Observation,
-  Bridge,
-  Medical,
-  Cargo,
-  Hydroponics,
-  Engineering,
-  LaneNorth,
-  LaneSouth,
-  DoorHorizontal,
-  DoorVertical,
-  BulkheadHorizontal,
-  BulkheadVertical,
-  BulkheadJoint,
-  Window,
-  Console,
-  Canister,
-  Crate,
-  Planter,
-  Reactor,
-  MedPod,
-}
 
 export function createShipTiles(scene: Phaser.Scene) {
   const tiles = scene.textures.createCanvas(SHIP_TILESET, (Tile.MedPod + 1) * TILE_SIZE, TILE_SIZE);
