@@ -7,7 +7,8 @@
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
-    "test:lobby": "tsx scripts/check-lobby.ts"
+    "test:lobby": "tsx scripts/check-lobby.ts",
+    "test:game": "tsx scripts/check-game.ts"
   },
   "dependencies": {
     "@among-us/shared": "*",
