@@ -1,11 +1,16 @@
 import { schema, t } from "@colyseus/schema";
 
-// Один игрок в лобби
+// Один игрок: данные лобби + положение в игровом мире
 export const Player = schema({
-  id: t.string(),                      // sessionId от Colyseus
+  id: t.string(),                        // sessionId от Colyseus
   username: t.string(),
   isHost: t.boolean().default(false),
   isReady: t.boolean().default(false),
+  color: t.string(),                     // цвет из PLAYER_COLORS, у всех разный
+  x: t.number().default(0),              // координаты считает только сервер
+  y: t.number().default(0),
+  direction: t.string().default("right"), // "left" | "right", куда смотрит спрайт
+  isMoving: t.boolean().default(false),  // для анимации ходьбы
 }, "Player");
 export type Player = InstanceType<typeof Player>;
 
