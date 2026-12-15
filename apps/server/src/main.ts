@@ -1,3 +1,4 @@
+import { networkInterfaces } from "node:os";
 import "@colyseus/tools";
 import { defineServer, defineRoom } from "@colyseus/core";
 import { playground } from "@colyseus/playground";
@@ -25,3 +26,8 @@ const server = defineServer({
 
 server.listen(port);
 console.log(`Сервер запущен: ws://localhost:${port}`);
+
+// Адреса для других ноутбуков в той же Wi-Fi сети
+for (const addr of Object.values(networkInterfaces()).flat()) {
+  if (addr?.family === "IPv4" && !addr.internal) console.log(`В локальной сети: ws://${addr.address}:${port}`);
+}
