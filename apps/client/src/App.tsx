@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Messages } from "@among-us/shared";
 import { Lobby } from "./components/Lobby";
 import { MainMenu } from "./components/MainMenu";
 import { WalkMode } from "./game/WalkMode";
@@ -43,9 +44,14 @@ export function App() {
 
       activeRoom.current = joined;
       joined.reconnection.enabled = false;
-      joined.onStateChange((state) => {
-        if (activeRoom.current === joined) setSnapshot(readLobby(state));
-      });
+      let playing = false;
+      function syncLobby(state?: LobbyConnection["state"]) {
+        if (activeRoom.current !== joined || (playing && state?.status === "playing")) return;
+        const next = readLobby(state);
+        playing = next?.status === "playing";
+        setSnapshot(next);
+      }
+      joined.onStateChange(syncLobby);
       joined.onLeave(() => {
         if (activeRoom.current !== joined) return;
         activeRoom.current = null;
@@ -53,7 +59,7 @@ export function App() {
         setSnapshot(null);
         setError("Connection lost. Join the lobby again to reconnect.");
       });
-      setSnapshot(readLobby(joined.state));
+      syncLobby(joined.state);
       setRoom(joined);
     } catch (cause) {
       if (mounted.current) setError(describeConnectionError(cause));
@@ -80,7 +86,16 @@ export function App() {
   }
 
   if (room) {
-    return <Lobby snapshot={snapshot} sessionId={room.sessionId} onLeave={leaveLobby} />;
+    if (snapshot?.status === "playing") {
+      return <WalkMode room={room} onExit={() => void leaveLobby()} />;
+    }
+
+    return <Lobby
+      snapshot={snapshot}
+      sessionId={room.sessionId}
+      onLeave={leaveLobby}
+      onStart={() => { if (room.connection.isOpen) room.send(Messages.StartGame); }}
+    />;
   }
 
   if (walkingSolo) {

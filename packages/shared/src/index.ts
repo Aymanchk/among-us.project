@@ -168,6 +168,12 @@ export const PLAYER_HITBOX = { left: -13.5, right: 13.5, top: -7, bottom: 10 };
 
 export type Direction = "left" | "right";
 
+export interface GamePlayer extends LobbyPlayer, Point {
+  color: string;
+  direction: Direction;
+  isMoving: boolean;
+}
+
 // Что клиент отправляет в Messages.Move: куда нажаты клавиши, каждая ось от -1 до 1.
 // Например { x: -1, y: 0 } идти влево, { x: 0, y: 0 } стоять.
 export interface MoveInput { x: number; y: number; }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Copy, Crown, Plus, Radio, UsersRound } from "lucide-react";
+import { ArrowLeft, Check, Copy, Crown, Play, Plus, Radio, UsersRound } from "lucide-react";
 import { MAX_PLAYERS } from "@among-us/shared";
 import sheetUrl from "../../../../assets/characters/crew-suits.png";
 import type { LobbySnapshot } from "../services/multiplayer/client";
@@ -9,9 +9,10 @@ interface LobbyProps {
   snapshot: LobbySnapshot | null;
   sessionId: string;
   onLeave: () => Promise<void>;
+  onStart: () => void;
 }
 
-export function Lobby({ snapshot, sessionId, onLeave }: LobbyProps) {
+export function Lobby({ snapshot, sessionId, onLeave, onStart }: LobbyProps) {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export function Lobby({ snapshot, sessionId, onLeave }: LobbyProps) {
 
   const players = snapshot?.players ?? [];
   const status = snapshot ? (snapshot.status === "waiting" ? "Waiting" : "In progress") : "Connecting…";
+  const canStart = snapshot?.status === "waiting" && players.some((player) => player.id === sessionId && player.isHost);
 
   return (
     <main className="lobby-layout" aria-labelledby="lobby-title">
@@ -119,6 +121,13 @@ export function Lobby({ snapshot, sessionId, onLeave }: LobbyProps) {
             </span>
           </div>
         </section>
+        {canStart && (
+          <div className="lobby-start">
+            <button className="action action-primary" type="button" onClick={onStart}>
+              <Play size={17} aria-hidden="true" /> Start Game
+            </button>
+          </div>
+        )}
       </section>
     </main>
   );

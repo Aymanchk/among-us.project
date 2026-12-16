@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Keyboard, Map } from "lucide-react";
 import { Brand } from "../components/Brand";
+import type { LobbyConnection } from "../services/multiplayer/client";
 import "./walkMode.css";
 
 interface WalkModeProps {
   onExit: () => void;
+  room?: LobbyConnection;
 }
 
-export function WalkMode({ onExit }: WalkModeProps) {
+export function WalkMode({ onExit, room }: WalkModeProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -24,27 +26,27 @@ export function WalkMode({ onExit }: WalkModeProps) {
 
     void import("./createWalkGame").then(({ createWalkGame }) => {
       if (!active) return;
-      destroy = createWalkGame(mount, () => { if (active) setStatus("ready"); }, fail);
+      destroy = createWalkGame(mount, () => { if (active) setStatus("ready"); }, fail, room);
     }).catch(fail);
 
     return () => {
       active = false;
       destroy?.();
     };
-  }, []);
+  }, [room]);
 
   return (
     <main className="walk-layout" aria-labelledby="walk-title">
       <header className="walk-header">
         <Brand />
         <button className="back-button" type="button" onClick={onExit}>
-          <ArrowLeft size={16} aria-hidden="true" /> Main Menu
+          <ArrowLeft size={16} aria-hidden="true" /> {room ? "Leave Game" : "Main Menu"}
         </button>
       </header>
 
       <section className="walk-panel" aria-labelledby="walk-title">
         <div className="walk-heading">
-          <h1 id="walk-title"><Map size={17} aria-hidden="true" /> Walk Mode</h1>
+          <h1 id="walk-title"><Map size={17} aria-hidden="true" /> {room ? "Multiplayer" : "Walk Mode"}</h1>
           <span>Narada / Main Deck</span>
         </div>
         <div className="walk-stage">
