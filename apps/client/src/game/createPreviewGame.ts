@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { CREW_TEXTURE, createCrewAnimations, loadCrewSuits } from "./crewAnimations";
+import { CREW_TEXTURE, createCrewAnimations, loadCrewSuits } from "./animations/crewAnimations";
 
 const WIDTH = 600;
 const HEIGHT = 650;

@@ -1,5 +1,5 @@
 import type Phaser from "phaser";
-import { buildDeck, DOORS, NORTH_WALL, SOUTH_WALL } from "@among-us/shared";
+import { buildDeck, DOORS, NORTH_WALL, SOUTH_WALL, SPAWN_POINTS } from "@among-us/shared";
 import { createShipTiles, SHIP_TILESET, TILE_SIZE } from "./shipTiles";
 
 const ROOMS = [
@@ -34,7 +34,7 @@ function addDeckLabels(scene: Phaser.Scene) {
 
 export function createShipMap(scene: Phaser.Scene) {
   const { floor, solids } = buildDeck();
-  createShipTiles(scene);
+  if (!scene.textures.exists(SHIP_TILESET)) createShipTiles(scene);
   const map = scene.make.tilemap({ data: floor, tileWidth: TILE_SIZE, tileHeight: TILE_SIZE });
   const tiles = map.addTilesetImage(SHIP_TILESET, SHIP_TILESET, TILE_SIZE, TILE_SIZE, 0, 0, 0);
   if (!tiles) throw new Error("Could not attach the deck tileset.");
@@ -48,6 +48,6 @@ export function createShipMap(scene: Phaser.Scene) {
   return {
     map,
     walls,
-    spawn: { x: 29.5 * TILE_SIZE, y: 20.5 * TILE_SIZE },
+    spawn: SPAWN_POINTS[2],
   };
 }

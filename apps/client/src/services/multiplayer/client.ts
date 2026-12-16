@@ -1,10 +1,10 @@
 import { Client, ErrorCode, type Room } from "@colyseus/sdk";
-import { ErrorCodes, ROOM_NAME, type LobbyPlayer, type LobbyStatus } from "@among-us/shared";
+import { ErrorCodes, ROOM_NAME, type GamePlayer, type LobbyPlayer, type LobbyStatus } from "@among-us/shared";
 
 interface LobbyState {
   roomCode: string;
   status: LobbyStatus;
-  players: ReadonlyMap<string, LobbyPlayer>;
+  players: ReadonlyMap<string, GamePlayer>;
 }
 
 export type LobbyConnection = Room<LobbyState, LobbyState>;
@@ -31,6 +31,16 @@ export function readLobby(state?: LobbyState): LobbySnapshot | null {
       id, username, isHost, isReady,
     })),
   };
+}
+
+export function subscribeToGamePlayers(room: LobbyConnection, onPlayers: (players: ReadonlyMap<string, GamePlayer>) => void) {
+  function sync(state?: LobbyState) {
+    if (state?.status === "playing" && state.players) onPlayers(state.players);
+  }
+
+  room.onStateChange(sync);
+  sync(room.state);
+  return () => room.onStateChange.remove(sync);
 }
 
 export function describeConnectionError(error: unknown): string {

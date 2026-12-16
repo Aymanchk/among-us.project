@@ -284,6 +284,7 @@ h1 {
 }
 #room-code { display: block; margin-top: 6px; color: var(--amber); font: 750 clamp(24px, 4vw, 36px)/1 var(--mono); letter-spacing: .13em; user-select: all; }
 .room-code-panel > p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.lobby-start { display: flex; justify-content: flex-end; margin-top: 16px; }
 .copy-control { position: relative; }
 .copy-control .action { min-width: 143px; }
 .copy-status { position: absolute; top: calc(100% + 5px); right: 0; width: max-content; max-width: min(260px, 70vw); color: var(--coral); font-size: 12px; }
